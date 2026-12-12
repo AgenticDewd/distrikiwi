@@ -124,7 +124,7 @@ func TestMemVectorStore_DimensionMismatch(t *testing.T) {
 	}
 }
 
-func TestMemVectorStore_Concurrency(t *testing.T) {
+func TestMemVectorStore_Concurrency(_ *testing.T) {
 	store := NewMemVectorStore()
 	var wg sync.WaitGroup
 
