@@ -8,12 +8,12 @@ import (
 
 type MemVectorStore struct {
 	mu      sync.RWMutex
-	records []VectorRecord
+	records []Record
 }
 
 func NewMemVectorStore() *MemVectorStore {
 	return &MemVectorStore{
-		records: make([]VectorRecord, 0),
+		records: make([]Record, 0),
 	}
 }
 
@@ -42,7 +42,7 @@ func (m *MemVectorStore) Upsert(key string, vector []float32, value []byte) erro
 	}
 
 	// Otherwise, append a new record
-	m.records = append(m.records, VectorRecord{
+	m.records = append(m.records, Record{
 		Key:    key,
 		Vector: vectorCopy,
 		Value:  valueCopy,
